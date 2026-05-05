@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传奇币 | 币圈新势力</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-text">传奇</span>
+                <span class="logo-sub">COIN</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#buy">购买</a></li>
+                <li><a href="#how-to-buy">购买指南</a></li>
+                <li><a href="#about">关于</a></li>
+                <li><a href="#community">社区</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-copy-ca" id="copyCA">
+                    <span class="ca-text" id="caDisplay">复制合约地址</span>
+                </button>
+                <button class="btn-connect" id="connectWallet">连接钱包</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 钱包选择弹窗 -->
+    <div class="modal-overlay" id="walletModal">
+        <div class="modal">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h2>选择钱包</h2>
+            <div class="wallet-options">
+                <button class="wallet-option" id="phantomWallet">
+                    <div class="wallet-icon">
+                        <svg viewBox="0 0 256 131" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M192 0H64C46.3 0 32 14.3 32 32V99c0 17.7 14.3 32 32 32h128c17.7 0 32-14.3 32-32V32c0-17.7-14.3-32-32-32z" fill="#534BB1"/>
+                            <path d="M128 32c-17.7 0-32 14.3-32 32s14.3 32 32 32 32-14.3 32-32-14.3-32-32-32z" fill="white"/>
+                        </svg>
+                    </div>
+                    <span>Phantom</span>
+                </button>
+                <button class="wallet-option" id="solflareWallet">
+                    <div class="wallet-icon">
+                        <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="64" cy="64" r="64" fill="#FA8C16"/>
+                            <path d="M64 32c-17.7 0-32 14.3-32 32s14.3 32 32 32 32-14.3 32-32-14.3-32-32-32z" fill="white"/>
+                        </svg>
+                    </div>
+                    <span>Solflare</span>
+                </button>
+                <button class="wallet-option" id="okxWallet">
+                    <div class="wallet-icon">
+                        <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="64" cy="64" r="64" fill="#000000"/>
+                            <rect x="32" y="48" width="64" height="32" rx="6" fill="#FFFFFF"/>
+                            <rect x="44" y="56" width="40" height="16" rx="4" fill="#000000"/>
+                        </svg>
+                    </div>
+                    <span>OKX 钱包</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 英雄区 -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-title">
+                <h1 class="hero-main">传 奇</h1>
+                <h1 class="hero-sub">COIN</h1>
+            </div>
+            <p class="hero-tagline">一场传奇，一个代币。</p>
+            <p class="hero-desc">加入社区，见证传奇的诞生。</p>
+            <div class="hero-cta">
+                <a href="#buy" class="btn-primary">立即购买</a>
+            </div>
+            <div class="countdown">
+                <p class="countdown-label">距离里程碑</p>
+                <div class="countdown-timer" id="countdownTimer">
+                    <span class="countdown-item"><span class="countdown-num" id="days">00</span><span class="countdown-label">天</span></span>
+                    <span class="countdown-item"><span class="countdown-num" id="hours">00</span><span class="countdown-label">时</span></span>
+                    <span class="countdown-item"><span class="countdown-num" id="minutes">00</span><span class="countdown-label">分</span></span>
+                    <span class="countdown-item"><span class="countdown-num" id="seconds">00</span><span class="countdown-label">秒</span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 购买指南 -->
+    <section class="how-to-buy" id="how-to-buy">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span>如何</span>
+                    <span>购买</span>
+                </h2>
+                <p class="section-subtitle">四步搞定，比下单外卖还简单。</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>创建钱包</h3>
+                    <p>下载 OKX 或 MetaMask。设置你的 BSC 钱包，安全保存助记词。</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>获取 BNB</h3>
+                    <p>在币安、OKX 或任何主要交易所购买 BNB，然后发送到你的钱包。</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>交换代币</h3>
+                    <p>连接钱包到 PancakeSwap 或 Biswap。粘贴合约地址并进行交换。</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>恭喜！</h3>
+                    <p>欢迎加入社区。持有、分享、庆祝。每一个里程碑都值得欢呼。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 购买区 -->
+    <section class="buy-section" id="buy">
+        <div class="container">
+            <div class="buy-box">
+                <h2>购买传奇币</h2>
+                <div class="swap-interface">
+                    <div class="swap-input">
+                        <div class="swap-label">你支付</div>
+                        <div class="swap-input-row">
+                            <input type="number" id="inputAmount" placeholder="0.0" value="0.1">
+                            <select id="inputToken">
+                                <option value="BNB">BNB</option>
+                            </select>
+                        </div>
+                        <div class="swap-balance" id="inputBalance">余额: --</div>
+                    </div>
+                    <button class="swap-arrow" id="swapArrow">↓</button>
+                    <div class="swap-input">
+                        <div class="swap-label">你收到</div>
+                        <div class="swap-input-row">
+                            <input type="number" id="outputAmount" placeholder="0.0" readonly>
+                            <select id="outputToken" disabled>
+                                <option value="CHUANQI">传奇币</option>
+                            </select>
+                        </div>
+                        <div class="swap-balance" id="outputBalance">余额: --</div>
+                    </div>
+                    <button class="btn-swap" id="swapBtn" disabled>请先连接钱包</button>
+                    <div style="margin-top: 10px; text-align: center;">
+                        <button onclick="refreshBalances()" style="padding: 8px 16px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: white; cursor: pointer; font-size: 13px;">
+                            🔄 刷新余额
+                        </button>
+                    </div>
+                </div>
+                <div class="buy-links">
+                    <a href="https://pancakeswap.finance" target="_blank" class="buy-link">在 PancakeSwap 交易</a>
+                    <a href="https://app.biswap.org" target="_blank" class="buy-link">在 Biswap 交易</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span>不止是</span>
+                    <span>一个 Meme</span>
+                </h2>
+                <p class="section-subtitle">向传奇致敬，这不仅仅是炒作，这是历史。</p>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <h3>社区驱动</h3>
+                    <p>没有风投，没有内幕。传奇币属于社区——每一个相信传奇的人。由信徒建造，为信徒服务。</p>
+                </div>
+                <div class="feature">
+                    <h3>公平发布</h3>
+                    <p>100% 流动性池锁定，公平分配给社区。每一个人都在同一起跑线。</p>
+                </div>
+                <div class="feature">
+                    <h3>无限可能</h3>
+                    <p>传奇打破了所有记录。这个代币承载着同样的能量——无情、不可阻挡，旨在经受住时间的考验。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 社区 -->
+    <section class="community" id="community">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span>加入</span>
+                    <span>社区</span>
+                </h2>
+                <p class="section-subtitle">每一个冠军都需要团队。在任何地方找到我们。</p>
+            </div>
+            <div class="social-links">
+                <a href="https://twitter.com" target="_blank" class="social-link">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    <span>X (Twitter)</span>
+                </a>
+                <a href="https://t.me" target="_blank" class="social-link">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    <span>Telegram</span>
+                </a>
+                <a href="https://discord.com" target="_blank" class="social-link">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.867-.66 1.246A18.25 18.25 0 0 0 12 4c-1.816 0-3.56.298-5.167.838-.195-.39-.42-.86-.636-1.236a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.62.874-1.275 1.226-1.963a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.687.772 1.341 1.225 1.962a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                    </svg>
+                    <span>Discord</span>
+                </a>
+            </div>
+            <div class="contract-box">
+                <p class="contract-label">合约地址</p>
+                <div class="contract-display">
+                    <span id="contractAddress">XGbMLzy8r7iJN96huatiyv3VtJ3o1VYjpVzSz7Zpump</span>
+                    <button class="btn-copy" id="copyContractBtn">复制</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">社区创建的 meme 币，致敬传奇。为社区而生，由社区创建。</p>
+            <p class="footer-copyright">© 2025 传奇币 · 教育项目 · 与任何人无关</p>
+            <p class="footer-disclaimer">Meme 加密货币仅用于教育和娱乐目的。不构成财务建议。DYOR。</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
